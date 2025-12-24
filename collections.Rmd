@@ -1,0 +1,195 @@
+---
+title: "Joke Generator with Multiple Tones"
+author: "Joke Master"
+date: "`r Sys.Date()`"
+output: html_document
+---
+
+<style type="text/css">
+:root {
+  --primary-blue: #1e3a8a;
+  --secondary-blue: #3b82f6;
+  --light-blue: #60a5fa;
+  --accent-blue: #1d4ed8;
+  --pale-blue: #dbeafe;
+  --dark-blue: #1e40af;
+  --navy-blue: #1e293b;
+}
+
+.main-container {
+  max-width: 100%;
+  margin: 0;
+  padding: 20px;
+  background-color: #f8fafc;
+}
+</style>
+
+```{r setup, include=FALSE}
+knitr::opts_chunk$set(echo = TRUE, warning = FALSE, message = FALSE)
+(start<-Sys.time())
+library(httr)
+library(jsonlite)
+library(foreach)
+library(DT)
+
+
+
+# Load API key
+api_key <- readRDS('OPENAI_API_KEY.Rds')
+if (api_key == "") {
+  stop("Please set OPENAI_API_KEY")
+}
+```
+
+## Define Content Types and Tones
+
+```{r define-types-tones}
+# Define content types
+content_types <- c(
+  "shirt",
+  "banner", 
+  "mug"
+)
+
+
+cat("Content types:\n")
+for(i in 1:length(content_types)) {
+  cat(paste(i, ".", content_types[i], "\n"))
+}
+
+```
+
+## Load Topics
+
+```{r load-topics}
+idea<-"'The Bluest Wave’ is a symbolic cultural movement representing a growing shift in public sentiment. It reflects increasing support for the democratic party an dliberal polciies, fueled by widespread frustration and discontent with the current administration’s performance. The wave symbolizes collective action, civic energy, renewal, and a desire for change. It is associated with inclusivity, optimism, democratic participation, and a broad coalition of diverse supporters. Visual symbols include waves, rising tides, flowing motion, gradients of blue, unity, crowds, movement, and forward momentum. The tone is hopeful, confident, future-focused, and community-oriented—never aggressive or negative"
+# Read topics from file
+topics <- readLines("emotions_simple.txt", warn = FALSE)
+cat("Emotions for collections loaded:\n")
+print(topics)
+```
+
+## ChatGPT Function
+
+```{r chatgpt-function}
+generate_content <- function(topic, tone, content_type, model = "gpt-4-turbo", max_retries = 3) {
+  
+  url <- "https://api.openai.com/v1/chat/completions"
+  
+  headers <- add_headers(
+    "Authorization" = paste("Bearer", api_key),
+    "Content-Type" = "application/json"
+  )
+  
+  # Create specific prompts for each content type
+  if (content_type == "shirt") {
+    prompt <- paste("Create a shirt slogan for", idea, "from the",  topic, "DO NOT use more than six words")
+  } else if (content_type == "banner") {
+    prompt <- paste("Create a", tone, "one-liner about", idea, "from the", topic, "DO NOT use more than eight words")
+  } else if (content_type == "mug") {
+    prompt <- paste("Create a mug slogan about", idea, "from the", topic, "DO NOT use more than four words")
+  }
+  
+  body <- list(
+    model = model,
+    messages = list(
+      list(role = "user", content = prompt)
+    ),
+    max_tokens = 60,
+    temperature = 0.8
+  )
+  
+  # Retry logic
+  for (attempt in 1:max_retries) {
+    tryCatch({
+      response <- POST(url, headers, body = toJSON(body, auto_unbox = TRUE), timeout(30))
+      
+      if (status_code(response) == 200) {
+        response_text <- content(response, "text", encoding = "UTF-8")
+        parsed <- fromJSON(response_text, simplifyVector = FALSE)
+        return(parsed$choices[[1]]$message$content)
+      } else {
+        if (attempt == max_retries) {
+          return(paste("Error:", status_code(response)))
+        }
+      }
+    }, error = function(e) {
+      if (attempt == max_retries) {
+        return(paste("Timeout/Error:", substr(e$message, 1, 50)))
+      }
+      Sys.sleep(2)  # Wait before retry
+    })
+  }
+}
+```
+
+## Generate Content
+
+```{r generate-content}
+# Reduce combinations to avoid timeouts - use first 5 topics only
+topics_subset <- topics[1:7]
+
+# Create combinations
+combinations <- expand.grid(
+  Topic = topics_subset, 
+  Type = content_types,
+  stringsAsFactors = FALSE
+)
+
+cat("Generating", nrow(combinations), "pieces of content...\n")
+
+# Generate content using foreach with progress
+content_df <- foreach(i = 1:nrow(combinations), .combine = rbind) %do% {
+  topic <- combinations$Topic[i]
+  content_type <- combinations$Type[i]
+  
+  # Progress indicator
+  if (i %% 10 == 0) {
+    cat("Progress:", i, "/", nrow(combinations), "\n")
+  }
+  
+  content <- generate_content(topic, "", content_type)
+  
+  # Longer delay to avoid rate limiting
+  Sys.sleep(1)
+  
+  data.frame(
+    Topic = topic,
+    Type = content_type,
+    Content = content,
+    stringsAsFactors = FALSE
+  )
+}
+
+# Display results
+cat("Generated", nrow(content_df), "pieces of content total\n")
+```
+```{r save-data}
+# Save results to CSV
+write.csv(content_df, "generated_content.csv", row.names = FALSE)
+cat("Results saved to generated_content.csv\n")
+```
+
+## Interactive Content Table
+
+```{r display-table}
+# Display interactive table with DT
+datatable(
+  content_df,
+  options = list(
+    pageLength = 15,
+    scrollX = TRUE,
+    dom = 'Bfrtip',
+    buttons = c('copy', 'csv', 'excel', 'pdf', 'print'), 
+    columnDefs = list(
+      list(width = '300px', targets = 3)
+    )
+  ),
+  filter = 'top',
+  caption = 'Generated Content by Topic, Tone, and Type',
+  class = 'cell-border stripe'
+)
+
+(end<-Sys.time())
+end-start
+```

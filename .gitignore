@@ -1,0 +1,41 @@
+# R files
+.Rproj.user
+.Rhistory
+.RData
+.Ruserdata
+*.Rproj
+
+# Python
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+venv/
+.env
+*.egg-info/
+
+# API Keys & Secrets
+OPENAI_API_KEY.Rds
+config.py
+
+# Generated content
+generated_content.csv
+*.html
+
+# Logs & temp files
+logs/
+state/
+*.log
+.~lock.*
+
+# IDE files
+.vscode/
+.idea/
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# Large media (optional - comment out if you want to track them)
+# videos/
+# images/

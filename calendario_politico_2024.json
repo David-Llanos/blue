@@ -1,0 +1,107 @@
+{
+  "eventos_clave_2024": [
+    {
+      "fecha": "2024-11-05",
+      "evento": "Election Day - Elecciones Generales",
+      "tipo": "election",
+      "importancia": 10,
+      "descripcion": "Elecciones presidenciales, congresionales y locales",
+      "hashtags": ["#ElectionDay", "#Vote2024", "#Democracy", "#BlueWave"],
+      "productos_destacados": ["vote_tshirt", "democracy_sticker", "blue_wave_hat"],
+      "mensaje_clave": "Every vote counts! Show your Democratic pride."
+    },
+    {
+      "fecha": "2024-10-15",
+      "evento": "Early Voting Begins",
+      "tipo": "voting_period",
+      "importancia": 9,
+      "descripcion": "Inicio del voto anticipado en estados clave",
+      "hashtags": ["#EarlyVoting", "#VoteEarly", "#MakeYourPlan"],
+      "productos_destacados": ["early_voter_badge", "plan_to_vote_tee"],
+      "mensaje_clave": "Don't wait - vote early and make your voice heard!"
+    },
+    {
+      "fecha": "2024-10-01",
+      "evento": "Voter Registration Deadline",
+      "tipo": "deadline",
+      "importancia": 8,
+      "descripcion": "Fecha límite para registro de votantes en muchos estados",
+      "hashtags": ["#RegisterToVote", "#VoterRegistration", "#YourVoteMatters"],
+      "productos_destacados": ["register_now_sticker", "first_time_voter_kit"],
+      "mensaje_clave": "Register today - your future depends on it!"
+    },
+    {
+      "fecha": "2024-09-10",
+      "evento": "Presidential Debate #1",
+      "tipo": "debate",
+      "importancia": 7,
+      "descripcion": "Primer debate presidencial",
+      "hashtags": ["#PresidentialDebate", "#DebateNight", "#Leadership"],
+      "productos_destacados": ["debate_watch_party_kit", "fact_check_mug"],
+      "mensaje_clave": "Watch, learn, and choose democracy!"
+    },
+    {
+      "fecha": "2024-08-19",
+      "evento": "Democratic National Convention",
+      "tipo": "convention",
+      "importancia": 9,
+      "descripcion": "Convención Nacional Demócrata - Chicago",
+      "hashtags": ["#DNC2024", "#Chicago", "#UnityOverDivision"],
+      "productos_destacados": ["dnc_commemorative_tee", "unity_pin", "chicago_blue_cap"],
+      "mensaje_clave": "United we stand, divided we fall. Join the movement!"
+    },
+    {
+      "fecha": "2024-07-04",
+      "evento": "Independence Day",
+      "tipo": "holiday",
+      "importancia": 6,
+      "descripcion": "Día de la Independencia - Patriotismo democrático",
+      "hashtags": ["#July4th", "#IndependenceDay", "#PatrioticDemocrat"],
+      "productos_destacados": ["patriotic_blue_tee", "freedom_flag", "liberty_cap"],
+      "mensaje_clave": "Celebrating freedom and fighting for democracy!"
+    }
+  ],
+  "eventos_mensuales": {
+    "primer_martes": {
+      "evento": "Local Elections Check",
+      "descripcion": "Recordatorio de elecciones locales",
+      "hashtags": ["#LocalElections", "#CommunityVotes"],
+      "frecuencia": "monthly"
+    },
+    "ultimo_viernes": {
+      "evento": "Volunteer Friday",
+      "descripcion": "Llamado a voluntariado político",
+      "hashtags": ["#VolunteerFriday", "#GetInvolved"],
+      "frecuencia": "monthly"
+    }
+  },
+  "eventos_semanales": {
+    "lunes": {
+      "tema": "Motivation Monday",
+      "enfoque": "Inspiración y motivación política",
+      "productos": ["motivational_quotes_series"]
+    },
+    "miercoles": {
+      "tema": "Wisdom Wednesday",
+      "enfoque": "Educación cívica y datos",
+      "productos": ["civic_education_materials"]
+    },
+    "viernes": {
+      "tema": "Freedom Friday",
+      "enfoque": "Celebración de logros democráticos",
+      "productos": ["celebration_items"]
+    }
+  },
+  "momentos_reactivos": {
+    "breaking_news": {
+      "triggers": ["supreme_court_decision", "major_policy_announcement", "political_scandal"],
+      "response_time": "2_hours",
+      "content_type": "reactive_statement"
+    },
+    "trending_topics": {
+      "monitor_keywords": ["democracy", "voting_rights", "climate_change", "healthcare"],
+      "engagement_threshold": 10000,
+      "response_type": "trend_participation"
+    }
+  }
+}
